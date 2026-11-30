@@ -79,8 +79,8 @@ module AESSbox_tb;
 			in1 = i[7:0];
 			in2 = i[15:8];
 			
-			#70;
-			if(S_out == Sbox[S_in*4 +: 4]) begin
+			#80;
+			if(S_out == Sbox[S_in*8 +: 8]) begin
 			//if(S_out == {w,t,y,x,p,q,u,v}) begin
 				$write("------------------PASS---------------\n");
 			end

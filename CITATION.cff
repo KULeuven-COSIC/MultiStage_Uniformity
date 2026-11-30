@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+type: software
+title: "MultiStage Uniformity"
+abstract: >-
+  Generator of first-order glitch-extended probing secure, uniform,
+  two-share masked hardware implementations without fresh randomness
+  (MultiStage NullFresh masking) for any function with n = 2 to 8 input
+  bits and k <= n output bits, given as a built-in S-box or as a look-up
+  table. The tool writes the component functions, the top level with
+  n + 1 register stages, and a self-checking testbench in Verilog.
+authors:
+  - family-names: Ovchinnikov
+    given-names: Artemii
+    orcid: "https://orcid.org/0000-0002-9035-523X"
+    affiliation: "COSIC, ESAT, KU Leuven"
+version: 2.0.0
+license: MIT
+repository-code: "https://github.com/KULeuven-COSIC/MultiStage_Uniformity"
+keywords:
+  - masking
+  - side-channel analysis
+  - NullFresh
+  - threshold implementations
+  - glitch-extended probing security
+  - Verilog
+preferred-citation:
+  type: article
+  title: "Uniform Sharing in Multiple Stages: NullFresh for Arbitrary Functions"
+  authors:
+    - family-names: Ovchinnikov
+      given-names: Artemii
+      orcid: "https://orcid.org/0000-0002-9035-523X"
+      affiliation: "COSIC, ESAT, KU Leuven"
+    - family-names: Shahmirzadi
+      given-names: Aein Rezaei
+      orcid: "https://orcid.org/0000-0002-9549-268X"
+      affiliation: "PQShield"
+    - family-names: Dhooghe
+      given-names: Siemen
+      orcid: "https://orcid.org/0000-0003-0591-7355"
+      affiliation: "COSIC, ESAT, KU Leuven"
+  journal: "IACR Transactions on Cryptographic Hardware and Embedded Systems"
+  volume: 2026
+  issue: 2
+  start: 893
+  end: 927
+  year: 2026
+  month: 4
+  doi: 10.46586/tches.v2026.i2.893-927
+  url: "https://tches.iacr.org/index.php/TCHES/article/view/12912"

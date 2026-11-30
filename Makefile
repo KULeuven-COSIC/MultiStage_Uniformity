@@ -1,44 +1,35 @@
-FILE ?= main
-OUT ?= $(FILE)
+# MultiStage masking generator
+#
+#   make                  build ./multistage
+#   make test             build and check every built-in S-box (needs python3 and numpy);
+#                         S-boxes with up to 6 input bits are also simulated if iverilog is installed
+#   make library          regenerate sbox_library.h from its sources (needs internet access)
+#   make clean
 
-# Detect OS
+CXX      ?= g++
+CXXFLAGS ?= -O2 -std=c++11 -Wall -Wextra
+PYTHON   ?= python3
+
 ifeq ($(OS),Windows_NT)
-TARGET = $(OUT).exe
-RM = del /Q
+TARGET = multistage.exe
+RM     = del /Q
 else
-TARGET = $(OUT)
-RM = rm -f
-UNAME_S := $(shell uname -s)
-
-ifeq ($(UNAME_S),Linux)
-PLATFORM = LINUX
-endif
-ifeq ($(UNAME_S),Darwin)
-PLATFORM = MAC
-endif
+TARGET = multistage
+RM     = rm -f
 endif
 
-# Compiler
-CXX = g++
-
-# Flags
-CXXFLAGS = -Wall -std=c++11
-
-# Source files
-SRC ?= $(FILE).cpp
-OBJ = $(SRC:.cpp=.o)
-
-# Default target
 all: $(TARGET)
 
-# Linking step
-$(TARGET): $(OBJ)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJ)
+$(TARGET): multistage.cpp sbox_library.h
+	$(CXX) $(CXXFLAGS) -o $@ multistage.cpp
 
-# Compilation step
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+test: $(TARGET)
+	$(PYTHON) tools/check_library.py --generator ./$(TARGET) --sim 6
 
-# Clean
+library:
+	$(PYTHON) tools/make_library.py sbox_library.h
+
 clean:
-	$(RM) $(OBJ) $(TARGET)
+	$(RM) $(TARGET)
+
+.PHONY: all test library clean

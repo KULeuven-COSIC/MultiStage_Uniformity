@@ -53,3 +53,8 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# MultiStage
+auto_generation/
+/multistage
+__pycache__/
