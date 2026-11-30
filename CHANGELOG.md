@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — planned 2.0.0
+## [2.0.0] — 2026-11-30
 
 ### Added
 
@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `tools/check_library.py` and `make test`: regression over all built-in S-boxes, with Icarus Verilog simulation of the S-boxes with up to 6 input bits. Without Icarus Verilog, a warning is printed, only the checker runs, and the summary says that the simulation was skipped.
 - `tools/make_library.py` and `make library`: rebuilds `sbox_library.h` from public sources (SageMath, RFC 2994).
 - `.gitattributes`: the repository stores text files with LF line endings.
+- `CITATION.cff`: citation metadata for GitHub's "Cite this repository" button; the preferred citation is the paper.
 
 ### Changed
 
@@ -55,5 +56,5 @@ Bug in the v1.0 example Verilog:
 - Original generator for 4-bit S-boxes (C++) and for the AES S-box (C).
 - Generated example Verilog for Midori, PRINCE, Skinny and the AES S-box.
 
-[Unreleased]: https://github.com/KULeuven-COSIC/MultiStage_Uniformity/compare/v1.0...HEAD
+[2.0.0]: https://github.com/KULeuven-COSIC/MultiStage_Uniformity/compare/v1.0...v2.0.0
 [1.0]: https://github.com/KULeuven-COSIC/MultiStage_Uniformity/releases/tag/v1.0

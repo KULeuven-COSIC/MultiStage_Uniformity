@@ -15,6 +15,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-9035-523X"
     affiliation: "COSIC, ESAT, KU Leuven"
 version: 2.0.0
+date-released: "2026-11-30"
 license: MIT
 repository-code: "https://github.com/KULeuven-COSIC/MultiStage_Uniformity"
 keywords:
